@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frise des refs</title>
+<meta name="claude:search" content="Jeu de soirée web inspiré de Hitster : on tire une référence pop culture (musique, mème, trend TikTok, film, série, jeu vidéo, tech, événement) sortie entre 2010 et aujourd’hui, et on la place sur sa frise chronologique, avant, après ou entre deux dates. Les cartes musique jouent un extrait de 30 secondes en blind test, et chaque carte révélée propose un lien vers sa vidéo. Mode à plusieurs avec jetons et contestations, ou mode solo avec trois vies. Grandes cartes blanches à bandeau coloré sur fond bleu cobalt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f33d8;--deep:#1526a8;--ink:#fff;--soft:#d3d8ff;--card:#fff;--cink:#141838;--mute:#4a4f73;--acc:#ffd23f;--aink:#1a1640;--bad:#ff6a5e;--good:#35e39a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.yr{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;letter-spacing:.5px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.btn{border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-weight:800;font-size:17px;background:var(--acc);color:var(--aink);box-shadow:0 5px 0 #c99a00;transition:transform .1s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #c99a00}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;text-decoration:none;color:#fff}
+.ghost:hover:not(:disabled){border-color:#fff;background:rgba(255,255,255,.08)}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+.ghost.on{background:#fff;color:var(--aink);border-color:#fff}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="home">
+<style>
+.hero{padding-top:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(38px,5.4vw,52px);font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:36em;margin:14px 0 0}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,1.4vw,18px);padding-top:64px}
+.mini{flex:none;width:clamp(104px,13vw,150px);aspect-ratio:3/4;background:var(--card);color:var(--cink);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 0 rgba(0,0,0,.18);border-top:12px solid var(--k);transform:rotate(var(--rot))}
+.mini b{font-size:clamp(30px,4vw,44px);line-height:1}
+.mini span{font-size:13px;font-weight:500;line-height:1.25}
+.mini.q{background:var(--acc);border-top-color:#fff;transform:translateY(-48px) rotate(7deg);box-shadow:0 18px 0 rgba(0,0,0,.18)}
+.mini.q b{font-size:clamp(52px,6vw,76px);text-align:center;color:var(--aink)}
+.mini.q span{color:var(--aink);font-weight:700}
+.axis{position:relative;height:52px;margin-top:22px;border-top:4px solid #fff}
+.axis span{position:absolute;top:10px;transform:translateX(-50%);font-size:13px;color:var(--soft)}
+.axis span::before{content:"";position:absolute;top:-18px;left:50%;width:4px;height:12px;margin-left:-2px;background:#fff;border-radius:2px}
+@media(max-width:620px){.fan .mini:nth-child(1),.fan .mini:nth-child(6){display:none}.axis span:nth-child(even){display:none}.fan{gap:6px;padding-top:48px}.mini{width:calc((100% - 18px)/4);padding:8px}.mini b{font-size:26px}.mini.q{transform:translateY(-34px) rotate(6deg)}.mini.q b{font-size:46px}}
+</style>
+<div class="wrap hero">
+  <h1>La Frise des Refs</h1>
+  <p class="lead">Un son, un mème, une trend TikTok, un film, un jeu, un événement… Plus vieux ? Plus récent ? Entre les deux ? Range les références de 2010 à aujourd’hui sur ta frise, comme à Hitster.</p>
+  <div class="fan" aria-hidden="true">
+    <div class="mini" style="--k:#5cc8ff;--rot:-4deg"><b class="yr">2010</b><span>Lancement d’Instagram</span></div>
+    <div class="mini" style="--k:#ff5fa2;--rot:3deg"><b class="yr">2012</b><span>Gangnam Style</span></div>
+    <div class="mini" style="--k:#22d6c6;--rot:-2deg"><b class="yr">2014</b><span>Ice Bucket Challenge</span></div>
+    <div class="mini q"><b class="yr">?</b><span>Pokémon GO</span></div>
+    <div class="mini" style="--k:#ff9a3c;--rot:4deg"><b class="yr">2020</b><span>Premier confinement en France</span></div>
+    <div class="mini" style="--k:#ff6b4a;--rot:-3deg"><b class="yr">2023</b><span>Barbenheimer</span></div>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span style="left:3%">2010</span><span style="left:15%">2012</span><span style="left:27%">2014</span><span style="left:39%">2016</span><span style="left:51%">2018</span><span style="left:63%">2020</span><span style="left:75%">2022</span><span style="left:87%">2024</span><span style="left:97%">2026</span>
+  </div>
+</div>
+
+<style>
+.setupband{background:var(--deep);padding-block:clamp(28px,4vw,56px)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.sg{grid-template-columns:minmax(0,1fr)}}
+.sg h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:18px}
+.sg h3{font-size:20px;font-weight:700;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sg h3 small{font-size:14px;font-weight:500;color:var(--soft)}
+.seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--aink)}
+.pl-row{display:flex;gap:8px;margin-bottom:8px}
+.pl-row input{flex:1;font-size:16px;min-height:46px;border-radius:12px;border:2px solid transparent;padding:8px 14px;background:#fff;color:var(--cink)}
+.pl-row input:focus{border-color:var(--acc);outline:none}
+.pl-row .ghost{width:46px;padding:0;flex:none}
+.opt{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:18px}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:transparent;font-size:22px;font-weight:700;line-height:1}
+.step output{min-width:2.4ch;text-align:center;font-size:30px}
+.tog{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;min-height:44px;font-weight:500;text-align:left}
+.tog i{flex:none;width:52px;height:30px;border-radius:999px;background:rgba(0,0,0,.3);position:relative;transition:background .2s}
+.tog i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog[aria-pressed=true] i{background:var(--acc)}
+.tog[aria-pressed=true] i::after{transform:translateX(22px)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.ct{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.ct i{width:14px;height:14px;border-radius:50%;background:var(--k)}
+.ct small{font-size:13px;color:var(--soft);font-weight:500}
+.ct[aria-pressed=true]{background:#fff;color:var(--aink);border-color:#fff}
+.ct[aria-pressed=true] small{color:var(--mute)}
+.ct[aria-pressed=false]{opacity:.6}
+.go{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.go .btn{font-size:19px;padding:14px 32px;min-height:56px}
+.note{color:var(--soft);font-size:15px;margin:14px 0 0}
+.warn{color:var(--acc);font-weight:600;margin:10px 0 0}
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--acc);color:var(--aink);border-radius:16px;padding:14px 18px;margin-bottom:28px;font-weight:700}
+.resume .btn{background:var(--aink);color:#fff;box-shadow:none;min-height:44px}
+.foot{color:var(--soft);font-size:14px;padding-block:22px 34px}
+</style>
+<div class="setupband"><div class="wrap" id="setup"></div></div>
+<div class="wrap foot">L’année retenue est celle de la sortie (titre, film, série, jeu), de l’événement, ou celle où la trend a explosé. Les extraits musicaux viennent d’Apple Music ou de Deezer et demandent une connexion internet ; les boutons vidéo ouvrent YouTube.</div>
+</section>
+
+<section id="game" hidden>
+<style>
+.top{background:var(--deep)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:800;font-size:18px;margin-right:auto}
+.sb{display:flex;gap:8px;overflow-x:auto;padding-block:4px 12px}
+.chip{flex:none;background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;min-width:128px}
+.chip.on{background:var(--acc);color:var(--aink)}
+.chip .nm{font-weight:700;display:block;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .ct2{font-size:13px;display:flex;align-items:center;gap:8px}
+.meter{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;min-width:40px}
+.chip.on .meter{background:rgba(26,22,64,.2)}
+.meter b{display:block;height:100%;background:#fff}
+.chip.on .meter b{background:var(--aink)}
+.coins{display:flex;gap:3px;margin-top:4px;min-height:14px}
+.coins i{width:13px;height:13px;border-radius:50%;background:var(--acc);box-shadow:inset 0 0 0 2px #fff}
+.chip.on .coins i{background:#fff;box-shadow:inset 0 0 0 2px var(--aink)}
+.hearts{color:var(--bad);font-size:16px;letter-spacing:2px}
+.hearts s{color:rgba(255,255,255,.3);text-decoration:none}
+.chip.on .hearts s{color:rgba(26,22,64,.25)}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;padding-block:clamp(18px,3vw,36px)}
+@media(max-width:520px){.brand{display:none}.bar{justify-content:flex-end}.bar .ghost{padding:6px 12px}}
+.turn h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.turn h2.g{color:var(--good)}.turn h2.b{color:var(--bad)}
+.turn>p{color:var(--soft);margin:10px 0 0;max-width:36em;font-size:17px}
+.turn>p b{color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.duo .btn{background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.duo .btn.on{background:var(--acc);box-shadow:0 5px 0 #c99a00}
+.gs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-weight:500}
+.gs small{color:var(--soft);font-weight:400;font-size:14px}
+.gs input{width:7.5em;font-size:16px;min-height:44px;border-radius:12px;border:2px solid transparent;padding:6px 12px;background:#fff;color:var(--cink)}
+.gs input:focus{border-color:var(--acc);outline:none}
+.bets{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:6px;color:var(--soft)}
+.bets b{color:#fff}
+.quitq{display:flex;align-items:center;gap:8px;font-weight:700}
+.draw{width:min(300px,100%);height:390px;perspective:1300px}
+.draw .in{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.draw.flip .in{transform:rotateY(180deg)}
+.draw.enter{animation:pop .45s ease-out}
+@keyframes pop{from{transform:translateY(26px) scale(.94);opacity:0}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);color:var(--cink);border-radius:18px;border-top:20px solid var(--k);padding:16px 20px 18px;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--k);color:var(--aink)}
+.face h2{font-size:clamp(21px,2.3vw,25px);font-weight:800;margin-top:14px;overflow-wrap:break-word}
+.face p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.35}
+.face .q{margin-top:auto;font-size:110px;line-height:.9;color:var(--cink);opacity:.12;text-align:right}
+.back .big{font-size:92px;line-height:1;margin-top:10px}
+.back h3{font-size:19px;font-weight:700;margin-top:4px}
+.back .d{margin-top:auto;font-size:15px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.draw{margin:0 auto;height:290px}.face .q{font-size:76px}.back .big{font-size:72px}.back .d{font-size:14px}}
+.fr{background:var(--deep);padding-block:22px 36px}
+.fr h3{font-size:20px;font-weight:700;margin-bottom:14px}
+.fr h3 small{font-weight:500;color:var(--soft);font-size:15px;margin-left:8px}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.fc{flex:none;width:132px;height:158px;background:var(--card);color:var(--cink);border-radius:12px;border-top:10px solid var(--k);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.fc b{font-size:34px;line-height:1}
+.fc span{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fc em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto}
+.fc.new{box-shadow:0 0 0 4px var(--good);animation:pop .45s ease-out}
+.fc.ghost{background:rgba(255,255,255,.1);color:#fff;border:3px dashed var(--bad);border-top-width:10px;border-top-style:solid}
+.fc.ghost em{color:var(--bad)}
+.slot{flex:none;width:40px;height:158px;border:3px dashed rgba(255,255,255,.4);border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;font-weight:700;color:#fff}
+.slot:not(.pick):not(:disabled):hover{border-color:var(--acc);background:rgba(255,210,63,.14)}
+.slot .pl{font-size:26px;line-height:1}
+.slot .lb{display:none;font-size:13px;text-align:center;line-height:1.2}
+.slot.pick{width:132px;background:var(--acc);border:0;color:var(--aink)}
+.slot.pick .pl{font-size:48px}
+.slot.pick .lb,.slot.mk .lb{display:block}
+.slot.mk{width:132px;border-style:solid;border-color:#fff;background:rgba(255,255,255,.12)}
+.slot.x{border-color:var(--bad);color:var(--bad)}
+.slot:disabled{cursor:default;opacity:.5}
+.slot.pick:disabled,.slot.mk:disabled{opacity:1}
+@media(max-width:620px){
+ .line{flex-direction:column;gap:6px}
+ .fc,.slot,.slot.pick,.slot.mk{width:100%;height:auto}
+ .fc{flex-direction:row;align-items:center;gap:12px;border-top:0;border-left:10px solid var(--k);padding:10px 12px}
+ .fc.ghost{border-top:3px dashed var(--bad);border-left:10px solid var(--bad)}
+ .fc b{font-size:28px;flex:none;width:2.6em}
+ .fc span{-webkit-line-clamp:2;flex:1}
+ .fc em{margin:0}
+ .slot{min-height:46px;flex-direction:row;gap:10px}
+ .slot .lb{display:block}
+ .slot .pl,.slot.pick .pl{font-size:22px}
+}
+.player{display:flex;align-items:center;gap:12px;margin-top:auto}
+.player[data-st=na],.player[data-st=none]{display:none}
+.pbtn{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--cink);color:#fff;display:grid;place-items:center}
+.pbtn svg{width:24px;height:24px}
+.pbtn .i-pa,.player[data-st=playing] .i-pl{display:none}
+.player[data-st=playing] .i-pa{display:block}
+.player[data-st=loading] .pbtn{opacity:.45;cursor:wait}
+.pw{flex:1;display:flex;flex-direction:column;gap:6px}
+.pbar{height:8px;border-radius:4px;background:#e4e6f5;overflow:hidden}
+.pbar b{display:block;height:100%;width:0;background:var(--k)}
+.pst{font-size:13px;color:var(--mute);min-height:1.2em}
+.turn .player{margin-top:18px;max-width:360px}
+.turn .pbtn{width:48px;height:48px;background:#fff;color:var(--aink)}
+.turn .pbar{background:rgba(255,255,255,.25)}
+.turn .pbar b{background:#fff}
+.turn .pst{color:var(--soft)}
+.turn .note2{font-size:14px;color:var(--soft);margin-top:12px}
+.endw{padding-block:clamp(28px,5vw,60px)}
+.endw h2{font-size:clamp(38px,5.4vw,52px);font-weight:800}
+.endw>p{color:var(--soft);font-size:18px;margin:12px 0 0}
+.rank{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:8px;max-width:520px}
+.rank li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;font-weight:700}
+.rank li:first-child{background:var(--acc);color:var(--aink)}
+.rank li span{margin-left:auto;font-weight:500}
+.rank li .yr{font-size:26px;width:1.4em;margin:0}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.conf i{position:absolute;top:-16px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+</style>
+<div id="gameroot"></div>
+</section>
+
+<div id="rules" class="ov" hidden>
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,14,60,.72);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,4vh) 16px;overflow-y:auto}
+.dlg{background:#fff;color:var(--cink);border-radius:20px;max-width:640px;width:100%;padding:clamp(20px,4vw,34px);box-shadow:0 16px 0 rgba(0,0,0,.25)}
+.dlg h2{font-size:32px;font-weight:800}
+.dlg h3{font-size:20px;font-weight:700;margin:22px 0 6px}
+.dlg p,.dlg li{color:#30345a}
+.dlg ol,.dlg ul{padding-left:1.3em;margin:8px 0}
+.dlg li{margin:6px 0}
+.dlg small{color:var(--mute);font-size:14px}
+.dlg .btn{margin-top:18px}
+</style>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <h2 id="rt">Règles du jeu</h2>
+  <p>Chaque carte est une référence (un son, un mème, une trend, un film, un jeu, un événement…) apparue entre 2010 et aujourd’hui. Le but : la ranger au bon endroit sur ta frise.</p>
+  <ol>
+    <li>Chaque joueur commence avec une carte déjà révélée sur sa frise.</li>
+    <li>À ton tour, une référence est tirée. Avec une seule carte sur ta frise, la question est simple : plus vieux ou plus récent ? Ensuite il faut viser le bon créneau : avant, après, ou entre deux cartes.</li>
+    <li>Bien placé : la carte rejoint ta frise. Mal placé : elle part à la défausse. Deux cartes de la même année peuvent aller dans n’importe quel ordre.</li>
+    <li>Le premier à atteindre le nombre de cartes choisi gagne.</li>
+  </ol>
+  <h3>Les jetons (option)</h3>
+  <ul>
+    <li>Tout le monde commence avec 2 jetons, 5 au maximum.</li>
+    <li>Bonus : tape l’année exacte avant de valider. Si c’est juste, +1 jeton.</li>
+    <li>1 jeton : passer la carte et en tirer une autre.</li>
+    <li>1 jeton : contester. Après le placement d’un joueur, choisis un autre emplacement sur sa frise. S’il se trompe et que tu as raison, tu lui voles la carte pour ta propre frise.</li>
+    <li>3 jetons : échanger contre la carte en cours, qui est placée automatiquement.</li>
+  </ul>
+  <h3>Musique et vidéos</h3>
+  <ul>
+    <li>Les cartes musique jouent un extrait de 30 secondes (Apple Music, ou Deezer en secours). Il faut une connexion internet.</li>
+    <li>En blind test, le titre reste caché : on écoute, on place, puis on découvre le titre, l’artiste et l’année. Le bouton « Voir le titre » sert d’indice si personne ne trouve.</li>
+    <li>Après chaque révélation, « Voir la vidéo » ouvre YouTube pour revoir le clip, le mème, le but ou la bande-annonce.</li>
+  </ul>
+  <h3>Solo</h3>
+  <p>Tu as 3 vies. Chaque erreur en coûte une, l’année exacte en rend une (3 au maximum). Construis la frise la plus longue possible.</p>
+  <p><small>Astuce soirée : jouez sur un écran partagé (télé, ordi) et faites tourner la souris, ou passez-vous le téléphone.</small></p>
+  <button class="btn" data-a="rules">C’est parti</button>
+</div>
+</div>
+
+<script>
+{
+const CATS={
+ mu:["Musique","#ff5fa2"],
+ me:["Mèmes & internet","#ffe14d"],
+ tr:["Trends & réseaux","#22d6c6"],
+ ec:["Films & séries","#ff6b4a"],
+ ar:["Art & culture","#b896ff"],
+ jv:["Jeux vidéo","#86e35a"],
+ te:["Tech & sciences","#5cc8ff"],
+ ev:["Événements & sport","#ff9a3c"]
+};
+const RAW=[
+[2010,"te","Lancement d’Instagram","Appli photo à filtres","Lancée en octobre 2010, sur iPhone uniquement."],
+[2010,"te","Le premier iPad","Tablette · Apple","Présenté par Steve Jobs en janvier, en magasin en avril."],
+[2010,"mu","Waka Waka (This Time for Africa)","Shakira","Hymne de la Coupe du monde en Afrique du Sud."],
+[2010,"mu","Baby","Justin Bieber feat. Ludacris","Le clip a longtemps été la vidéo la plus « dislikée » de YouTube."],
+[2010,"mu","Je veux","Zaz","Le titre qui a révélé Zaz, extrait de son premier album."],
+[2010,"mu","Just the Way You Are","Bruno Mars","Premier single solo de Bruno Mars."],
+[2010,"ec","Inception","Film · Christopher Nolan","DiCaprio s’infiltre dans les rêves… et la toupie tourne encore."],
+[2010,"ec","The Social Network","Film · David Fincher","La naissance de Facebook racontée au cinéma."],
+[2010,"ec","Toy Story 3","Film · Pixar","Andy part à la fac et doit laisser ses jouets."],
+[2010,"me","Double Rainbow","Vidéo virale","Un homme s’extasie, en larmes, devant un double arc-en-ciel à Yosemite."],
+[2010,"ev","L’Espagne championne du monde","Finale contre les Pays-Bas","But d’Iniesta en prolongation : premier titre mondial de la Roja."],
+[2010,"ev","La grève du bus des Bleus","Knysna, Coupe du monde","Les joueurs refusent de s’entraîner après l’exclusion d’Anelka."],
+[2010,"ev","Un volcan islandais cloue les avions au sol","Eyjafjallajökull","Son nuage de cendres paralyse le ciel européen pendant des jours."],
+[2010,"ev","Les 33 mineurs chiliens sauvés","Mine de San José","Remontés un par un après 69 jours sous terre."],
+[2010,"jv","Red Dead Redemption","Jeu · Rockstar","John Marston dans l’Ouest sauvage, bien avant le 2."],
+[2010,"jv","Kinect","Accessoire Xbox 360","Jouer sans manette, avec tout le corps."],
+[2010,"jv","Fruit Ninja","Jeu mobile","Trancher des fruits du bout du doigt."],
+
+[2011,"mu","Someone Like You","Adele","Sur l’album 21, l’un des plus vendus du XXIe siècle."],
+[2011,"mu","Party Rock Anthem","LMFAO","Le shuffle envahit toutes les soirées."],
+[2011,"mu","Moves Like Jagger","Maroon 5 feat. Christina Aguilera","Tube planétaire de l’été."],
+[2011,"me","Nyan Cat","Animation virale","Un chat-gâteau qui laisse un arc-en-ciel derrière lui, en boucle."],
+[2011,"me","Friday","Rebecca Black","Moquée comme « pire chanson du monde », elle devient un phénomène."],
+[2011,"tr","Le planking","Tendance photo","Se photographier allongé, raide comme une planche, dans des lieux improbables."],
+[2011,"te","Snapchat","Appli de messages éphémères","Lancée d’abord sous le nom de Picaboo."],
+[2011,"te","Siri","Assistant vocal · Apple","Arrive avec l’iPhone 4S."],
+[2011,"te","Twitch","Plateforme de streaming","Lancée comme la branche jeux vidéo de Justin.tv."],
+[2011,"te","Uber arrive à Paris","VTC","Paris est la première ville hors des États-Unis à avoir Uber."],
+[2011,"ec","Intouchables","Film · Omar Sy, François Cluzet","Plus de 19 millions d’entrées en France."],
+[2011,"ec","Game of Thrones, saison 1","Série · HBO","« Winter is coming » : début de la série phénomène."],
+[2011,"ec","Harry Potter et les Reliques de la Mort, 2e partie","Film","Le dernier film de la saga Harry Potter."],
+[2011,"ec","Les Tuche","Film · Jean-Paul Rouve","Premier volet de la famille de Bouzolles."],
+[2011,"jv","Skyrim","Jeu · Bethesda","Sorti le 11/11/11. Fus Ro Dah !"],
+[2011,"jv","Minecraft 1.0","Jeu · Mojang","La version officielle, après des années en alpha et en bêta."],
+[2011,"jv","Temple Run","Jeu mobile","Courir sans fin, poursuivi par des singes démoniaques."],
+[2011,"ev","Mariage de William et Kate","Abbaye de Westminster","Retransmis en direct dans le monde entier."],
+
+[2012,"mu","Gangnam Style","PSY","Premier clip à dépasser le milliard de vues sur YouTube."],
+[2012,"mu","Thrift Shop","Macklemore & Ryan Lewis","L’hymne de la fripe, sorti en indépendant."],
+[2012,"mu","Diamonds","Rihanna","Écrit avec Sia."],
+[2012,"mu","Skyfall","Adele","Chanson de James Bond, oscarisée."],
+[2012,"me","Grumpy Cat","Mème","Tardar Sauce, la chatte à l’air éternellement grognon."],
+[2012,"me","La « fin du monde » du calendrier maya","Rumeur planétaire","Prévue pour le 21 décembre… et finalement, rien."],
+[2012,"tr","Dumb Ways to Die","Clip de prévention","Une pub pour le métro de Melbourne devenue virale."],
+[2012,"ar","L’Ecce Homo de Borja","Restauration ratée","Une fresque espagnole « restaurée » par une paroissienne amatrice."],
+[2012,"te","Felix Baumgartner saute depuis la stratosphère","Red Bull Stratos","Chute libre depuis 39 km d’altitude."],
+[2012,"te","Curiosity se pose sur Mars","Rover · NASA","Déposé au sol par une « grue céleste »."],
+[2012,"te","Facebook rachète Instagram","1 milliard de dollars","Instagram ne compte alors qu’une poignée d’employés."],
+[2012,"te","Tinder","Appli de rencontre","Le swipe à droite entre dans le langage courant."],
+[2012,"ec","Avengers","Film · Marvel","Première réunion des héros au cinéma."],
+[2012,"ec","Hunger Games","Film","Jennifer Lawrence en Katniss Everdeen."],
+[2012,"ev","JO de Londres","Jeux olympiques d’été","Usain Bolt conserve ses titres sur 100 et 200 m."],
+[2012,"jv","Candy Crush Saga","Jeu mobile","Arrive sur smartphone et rend la planète accro."],
+[2012,"jv","Subway Surfers","Jeu mobile","Fuir le contrôleur sur les rails du métro."],
+[2012,"jv","Diablo III","Jeu · Blizzard","Un lancement marqué par la fameuse « Error 37 »."],
+
+[2013,"mu","Get Lucky","Daft Punk feat. Pharrell Williams & Nile Rodgers","Extrait de Random Access Memories."],
+[2013,"mu","Papaoutai","Stromae","Extrait de l’album Racine carrée."],
+[2013,"mu","Wake Me Up","Avicii","Le mélange country-électro qui a tout raflé."],
+[2013,"mu","Wrecking Ball","Miley Cyrus","Le clip sur la boule de démolition."],
+[2013,"mu","Happy","Pharrell Williams","Écrit pour Moi, moche et méchant 2, avec un clip de 24 heures."],
+[2013,"mu","Dernière danse","Indila","Sortie en novembre, avant l’album Mini World."],
+[2013,"mu","Bella","Maître Gims","Extrait de Subliminal, son premier album solo."],
+[2013,"me","What Does the Fox Say?","Ylvis","Un duo norvégien se demande ce que dit le renard."],
+[2013,"me","Doge","Mème","Un shiba inu et des phrases du genre « such wow »."],
+[2013,"me","« Allô ! Non mais allô, quoi ? »","Nabilla · téléréalité","La réplique des Anges de la téléréalité fait le tour du web."],
+[2013,"tr","Le Harlem Shake","Danse virale","Une personne danse seule, puis tout le monde d’un coup."],
+[2013,"ar","« Selfie », mot de l’année","Dictionnaire Oxford","Le mot est sacré par Oxford."],
+[2013,"te","Vine","Appli de vidéos de 6 secondes","Rachetée par Twitter avant même son lancement."],
+[2013,"ec","La Reine des neiges","Film · Disney","« Libérée, délivrée » dans toutes les cours d’école."],
+[2013,"ec","Fin de Breaking Bad","Série","Le dernier épisode de Walter White."],
+[2013,"ec","House of Cards","Série · Netflix","L’une des premières grandes séries originales de Netflix."],
+[2013,"ec","Gravity","Film · Alfonso Cuarón","Sandra Bullock perdue en orbite."],
+[2013,"jv","GTA V","Jeu · Rockstar","1 milliard de dollars de ventes en 3 jours."],
+[2013,"jv","PlayStation 4","Console · Sony","Sortie en novembre."],
+[2013,"jv","The Last of Us","Jeu · Naughty Dog","Joel et Ellie dans un monde ravagé par un champignon."],
+[2013,"jv","Geometry Dash","Jeu mobile","Un cube, des pics et beaucoup de rage."],
+
+[2014,"mu","Shake It Off","Taylor Swift","Premier extrait de l’album 1989."],
+[2014,"mu","Uptown Funk","Mark Ronson feat. Bruno Mars","Sorti en novembre, n°1 pendant des mois."],
+[2014,"mu","Chandelier","Sia","Clip dansé par la jeune Maddie Ziegler."],
+[2014,"mu","Andalouse","Kendji Girac","L’année de sa victoire à The Voice."],
+[2014,"mu","All About That Bass","Meghan Trainor","Premier single de la chanteuse."],
+[2014,"tr","Ice Bucket Challenge","Défi caritatif","Un seau d’eau glacée sur la tête pour la recherche contre la maladie de Charcot."],
+[2014,"me","Le selfie d’Ellen aux Oscars","Bradley Cooper, Meryl Streep…","Le tweet le plus retweeté de l’époque."],
+[2014,"me","Alex from Target","Mème","Un caissier américain devient célèbre en une photo."],
+[2014,"me","Gangnam Style « casse » le compteur YouTube","Mème","Le clip dépasse la limite de vues prévue par YouTube, qui doit l’agrandir."],
+[2014,"te","Netflix arrive en France","Streaming","Lancement le 15 septembre."],
+[2014,"te","Facebook rachète WhatsApp","19 milliards de dollars","L’un des plus gros rachats de l’histoire de la tech."],
+[2014,"te","Philae se pose sur une comète","Mission Rosetta","Le petit robot européen rebondit sur « Tchouri »."],
+[2014,"jv","Microsoft rachète Minecraft","2,5 milliards de dollars","Notch quitte Mojang dans la foulée."],
+[2014,"jv","Hearthstone","Jeu de cartes · Blizzard","Le jeu de cartes de l’univers Warcraft."],
+[2014,"jv","Flappy Bird retiré des stores","Jeu mobile","Son créateur le supprime en plein succès."],
+[2014,"ec","Interstellar","Film · Christopher Nolan","Matthew McConaughey et la planète aux vagues géantes."],
+[2014,"ec","Qu’est-ce qu’on a fait au Bon Dieu ?","Film · Christian Clavier","Plus de 12 millions d’entrées en France."],
+[2014,"ev","Brésil 1 – 7 Allemagne","Demi-finale de Coupe du monde","L’Allemagne file ensuite vers le titre."],
+[2014,"ev","Conchita Wurst gagne l’Eurovision","Autriche","Avec Rise Like a Phoenix."],
+[2014,"ar","La Fondation Louis Vuitton ouvre","Musée · Paris","Le « nuage de verre » de Frank Gehry au bois de Boulogne."],
+
+[2015,"mu","Hello","Adele","Extrait de l’album 25."],
+[2015,"mu","Hotline Bling","Drake","Sa danse dans le clip inonde internet de mèmes."],
+[2015,"mu","Lean On","Major Lazer & DJ Snake feat. MØ","Un temps le titre le plus écouté de Spotify."],
+[2015,"mu","Sapés comme jamais","Maître Gims feat. Niska","Extrait de Mon cœur avait raison."],
+[2015,"mu","Le monde ou rien","PNL","Clip tourné à Scampia, près de Naples."],
+[2015,"mu","Sorry","Justin Bieber","Un clip dansé… sans Justin dedans."],
+[2015,"me","La robe bleue et noire… ou blanche et or ?","#TheDress","Une photo de robe divise la planète."],
+[2015,"tr","Charlie Charlie Challenge","Défi viral","Deux crayons en croix et un « esprit » censé répondre."],
+[2015,"ar","Un emoji élu « mot de l’année »","Dictionnaire Oxford","Le visage qui pleure de rire 😂."],
+[2015,"ar","Hamilton","Comédie musicale · Broadway","Les pères fondateurs américains en version hip-hop."],
+[2015,"te","Apple Watch","Montre · Apple","La première montre d’Apple arrive en magasin."],
+[2015,"te","Pluton photographiée de près","Sonde New Horizons","On découvre un cœur géant à sa surface."],
+[2015,"te","Periscope","Appli de live","Le direct vidéo depuis son téléphone devient tendance."],
+[2015,"ec","Star Wars : Le Réveil de la Force","Film","Rey, Finn, BB-8 et le retour de Han Solo."],
+[2015,"ec","Mad Max: Fury Road","Film · George Miller","Furiosa et la course-poursuite dans le désert."],
+[2015,"ec","Les Minions","Film · Illumination","Les petits jaunes ont leur propre film."],
+[2015,"ec","Dix pour cent","Série · France 2","Les coulisses d’une agence d’acteurs parisienne."],
+[2015,"jv","The Witcher 3","Jeu · CD Projekt","Geralt de Riv part à la recherche de Ciri."],
+[2015,"jv","Undertale","Jeu indé","Un RPG où l’on peut épargner tout le monde."],
+[2015,"jv","Rocket League","Jeu · Psyonix","Du foot avec des voitures-fusées."],
+[2015,"ev","Accord de Paris sur le climat","COP21","Adopté au Bourget à la fin de la conférence."],
+
+[2016,"jv","Pokémon GO","Jeu mobile","Tout le monde chasse les Pokémon dans la rue."],
+[2016,"jv","Overwatch","Jeu · Blizzard","Le jeu de tir en équipe aux héros colorés."],
+[2016,"jv","Clash Royale","Jeu mobile · Supercell","Duels de cartes en temps réel."],
+[2016,"tr","Mannequin Challenge","Défi vidéo","Tout le monde se fige pendant que la caméra passe."],
+[2016,"tr","Bottle Flip","Défi","Faire retomber une bouteille d’eau debout."],
+[2016,"me","PPAP (Pen-Pineapple-Apple-Pen)","Pikotaro","Un clip japonais absurde vu des centaines de millions de fois."],
+[2016,"me","Damn Daniel","Mème vidéo","Un ado complimente les Vans blanches de son pote, et internet s’emballe."],
+[2016,"mu","One Dance","Drake feat. Wizkid & Kyla","Premier titre à dépasser le milliard d’écoutes sur Spotify."],
+[2016,"mu","Starboy","The Weeknd feat. Daft Punk","Daft Punk à la production."],
+[2016,"mu","Lemonade","Beyoncé · album visuel","Avec Formation et Hold Up."],
+[2016,"ec","Stranger Things, saison 1","Série · Netflix","Eleven, Hawkins et le Monde à l’envers."],
+[2016,"ec","DiCaprio enfin oscarisé","The Revenant","Après des années de mèmes sur son Oscar manqué."],
+[2016,"ec","Deadpool","Film · Marvel","Le super-héros qui brise le quatrième mur."],
+[2016,"te","AlphaGo bat Lee Sedol","IA · Google DeepMind","Une IA bat un champion du jeu de go, 4 parties à 1."],
+[2016,"te","Instagram Stories","Fonction Instagram","Instagram copie le format de Snapchat."],
+[2016,"te","L’iPhone 7 sans prise jack","Apple","Fin de la prise casque sur l’iPhone."],
+[2016,"ev","L’Euro organisé en France","Finale au Stade de France","Le Portugal bat les Bleus 1-0 en prolongation."],
+[2016,"ev","Leicester champion d’Angleterre","Premier League","Un exploit coté à 5000 contre 1 par les bookmakers."],
+[2016,"ev","Le référendum du Brexit","Royaume-Uni","Le « Leave » l’emporte avec environ 52 % des voix."],
+[2016,"ar","JR fait « disparaître » la pyramide du Louvre","Street art","Une immense anamorphose photo collée sur la pyramide."],
+[2016,"ar","Harry Potter et l’enfant maudit","Pièce de théâtre · Londres","Harry, adulte, et son fils Albus."],
+
+[2017,"mu","Despacito","Luis Fonsi feat. Daddy Yankee","Premier clip YouTube à franchir les 3 milliards de vues."],
+[2017,"mu","Shape of You","Ed Sheeran","Longtemps le titre le plus écouté de Spotify."],
+[2017,"mu","HUMBLE.","Kendrick Lamar","Extrait de l’album DAMN., récompensé par un prix Pulitzer."],
+[2017,"mu","Basique","Orelsan","Extrait de La fête est finie."],
+[2017,"mu","Réseaux","Niska","Extrait de l’album Commando."],
+[2017,"mu","Havana","Camila Cabello feat. Young Thug","Son premier gros tube solo après Fifth Harmony."],
+[2017,"tr","Le fidget spinner","Objet tendance","La toupie à roulement qui envahit les cours de récré."],
+[2017,"me","Distracted Boyfriend","Mème","Le copain qui se retourne sur une autre fille."],
+[2017,"me","Salt Bae","Mème","Un chef turc saupoudre son sel en passant par le coude."],
+[2017,"ec","La bourde des Oscars","La La Land / Moonlight","La La Land est annoncé par erreur à la place de Moonlight."],
+[2017,"ec","La Casa de Papel","Série","Le Professeur et ses braqueurs en combinaison rouge."],
+[2017,"ec","Coco","Film · Pixar","Miguel au pays des morts, pendant la fête mexicaine."],
+[2017,"jv","Nintendo Switch","Console · Nintendo","La console hybride, salon et portable."],
+[2017,"jv","Zelda : Breath of the Wild","Jeu · Nintendo","Un Hyrule ouvert à explorer librement."],
+[2017,"jv","Fortnite Battle Royale","Jeu · Epic Games","100 joueurs, une île et une tempête."],
+[2017,"te","L’iPhone X et Face ID","Apple","Déverrouiller son téléphone avec son visage."],
+[2017,"te","Le Bitcoin frôle les 20 000 $","Cryptomonnaie","Premier grand emballement autour des cryptos."],
+[2017,"ar","Le Salvator Mundi vendu 450 millions $","Attribué à Léonard de Vinci","Le tableau le plus cher jamais vendu aux enchères."],
+[2017,"ar","Le Louvre Abu Dhabi ouvre","Musée · Émirats","Sous un immense dôme ajouré signé Jean Nouvel."],
+[2017,"ev","La remontada : Barça 6 – 1 PSG","Ligue des champions","Le PSG avait gagné 4-0 à l’aller."],
+[2017,"ev","Paris obtient les Jeux olympiques","Vote du CIO à Lima","Los Angeles prend l’édition suivante."],
+[2017,"ev","Éclipse totale aux États-Unis","Great American Eclipse","Visible d’une côte à l’autre."],
+
+[2018,"ev","La France championne du monde","Coupe du monde en Russie","4-2 contre la Croatie en finale : deuxième étoile."],
+[2018,"ev","Mariage de Harry et Meghan","Château de Windsor","Meghan Markle devient duchesse de Sussex."],
+[2018,"mu","Djadja","Aya Nakamura","Le tube qui l’a rendue incontournable."],
+[2018,"mu","This Is America","Childish Gambino","Un clip choc décortiqué par tout internet."],
+[2018,"mu","Shallow","Lady Gaga & Bradley Cooper","Chanson du film A Star Is Born, oscarisée."],
+[2018,"mu","God’s Plan","Drake","Il distribue le budget du clip à des inconnus."],
+[2018,"mu","thank u, next","Ariana Grande","Un clip plein de clins d’œil aux films des années 2000."],
+[2018,"mu","Sicko Mode","Travis Scott","Extrait de l’album Astroworld."],
+[2018,"mu","Brol","Angèle · album","Avec La Loi de Murphy et Tout oublier."],
+[2018,"tr","Kiki Challenge","In My Feelings · Drake","Danser à côté d’une voiture qui roule (à ne pas refaire)."],
+[2018,"tr","TikTok absorbe Musical.ly","Réseau social","Fusion des deux applis : TikTok décolle hors de Chine."],
+[2018,"me","Yanny ou Laurel ?","Débat audio","Un enregistrement que la moitié du monde entend différemment."],
+[2018,"ec","Black Panther","Film · Marvel","Wakanda forever."],
+[2018,"ec","Avengers : Infinity War","Film · Marvel","Le claquement de doigts de Thanos."],
+[2018,"ec","Bohemian Rhapsody","Film","Rami Malek en Freddie Mercury."],
+[2018,"jv","Red Dead Redemption 2","Jeu · Rockstar","Arthur Morgan et la bande de Dutch."],
+[2018,"jv","Super Smash Bros. Ultimate","Jeu · Nintendo","Tous les combattants de la série réunis."],
+[2018,"ar","La toile de Banksy s’autodétruit","Girl with Balloon · Sotheby’s","Déchiquetée juste après avoir été adjugée."],
+[2018,"ar","Beyoncé et Jay-Z tournent au Louvre","Clip Apeshit","Devant La Joconde."],
+[2018,"te","Une Tesla envoyée dans l’espace","Falcon Heavy · SpaceX","Avec un mannequin, « Starman », au volant."],
+
+[2019,"mu","bad guy","Billie Eilish","Extrait de son premier album."],
+[2019,"mu","Old Town Road (remix)","Lil Nas X feat. Billy Ray Cyrus","Record de 19 semaines en tête du Billboard."],
+[2019,"mu","Dance Monkey","Tones and I","Une chanteuse de rue australienne cartonne partout."],
+[2019,"mu","Señorita","Shawn Mendes & Camila Cabello","Le duo de l’été."],
+[2019,"mu","Blinding Lights","The Weeknd","Sorti fin novembre, il deviendra le titre le plus écouté de l’histoire de Spotify."],
+[2019,"me","L’œuf le plus liké d’Instagram","World Record Egg","Une simple photo d’œuf détrône Kylie Jenner."],
+[2019,"me","Storm Area 51","Événement Facebook","Des millions d’inscrits pour « envahir » la base secrète."],
+[2019,"me","Woman Yelling at a Cat","Mème","Une femme en colère face à un chat attablé."],
+[2019,"me","« OK Boomer »","Expression virale","La réplique de la génération Z aux plus âgés."],
+[2019,"me","La vitre « incassable » du Cybertruck","Présentation Tesla","Elle se brise en direct pendant la démo."],
+[2019,"ec","Avengers : Endgame","Film · Marvel","Le grand final de la saga de l’Infini."],
+[2019,"ec","Fin de Game of Thrones","Série · HBO","Une dernière saison qui divise les fans."],
+[2019,"ec","Joker","Film · Joaquin Phoenix","Lion d’or à Venise, et la danse dans l’escalier."],
+[2019,"ec","Parasite, Palme d’or","Film · Bong Joon-ho","Il remportera aussi l’Oscar du meilleur film."],
+[2019,"ec","Baby Yoda","The Mandalorian · Disney+","Grogu fait fondre internet."],
+[2019,"ar","La banane scotchée de Cattelan","Comedian · Art Basel Miami","Une vraie banane scotchée au mur, vendue 120 000 $."],
+[2019,"ev","Incendie de Notre-Dame","Paris","La flèche s’effondre le 15 avril."],
+[2019,"te","Première photo d’un trou noir","Event Horizon Telescope","Un anneau orange flou au cœur de la galaxie M87."],
+[2019,"jv","Fortnite aspiré dans un trou noir","Fin du chapitre 1","Le jeu reste inaccessible pendant près de deux jours."],
+[2019,"jv","Coupe du monde de Fortnite","New York","Bugha, 16 ans, empoche 3 millions de dollars."],
+[2019,"jv","Apex Legends","Jeu · Respawn","Un battle royale lancé sans aucune annonce préalable."],
+
+[2020,"ev","Premier confinement en France","Covid-19","« Restez chez vous » à partir du 17 mars."],
+[2020,"jv","Animal Crossing : New Horizons","Jeu · Nintendo","L’île paisible qui a accompagné le confinement."],
+[2020,"jv","Among Us explose","Jeu · Innersloth","Sorti en 2018, il devient un phénomène sur Twitch."],
+[2020,"jv","Cyberpunk 2077","Jeu · CD Projekt","Un lancement truffé de bugs."],
+[2020,"jv","PlayStation 5","Console · Sony","Quasi introuvable pendant des mois."],
+[2020,"jv","Fall Guys","Jeu · Mediatonic","Des haricots en costume dans un jeu télé géant."],
+[2020,"jv","Concert de Travis Scott dans Fortnite","Astronomical","Plus de 12 millions de joueurs connectés en même temps."],
+[2020,"tr","Le Dalgona coffee","Tendance TikTok","Le café fouetté du confinement."],
+[2020,"tr","Le skateur de « Dreams »","TikTok","Un homme en skate, un jus de canneberge et Fleetwood Mac."],
+[2020,"tr","Instagram Reels","Fonction Instagram","Instagram copie TikTok."],
+[2020,"me","Coffin Dance","Mème","Des porteurs de cercueil ghanéens qui dansent."],
+[2020,"mu","Levitating","Dua Lipa","Extrait de Future Nostalgia."],
+[2020,"mu","WAP","Cardi B feat. Megan Thee Stallion","L’un des titres les plus commentés de l’année."],
+[2020,"mu","Dynamite","BTS","Premier n°1 du groupe au Billboard Hot 100."],
+[2020,"mu","Bande organisée","Jul et le collectif 13’Organisé","Le rap marseillais en mode grand rassemblement."],
+[2020,"ec","Tiger King","Série documentaire · Netflix","Joe Exotic et ses tigres."],
+[2020,"ec","Le Jeu de la dame","Série · Netflix","Fait exploser les ventes d’échiquiers."],
+[2020,"ec","Emily in Paris","Série · Netflix","Une Américaine (très) cliché à Paris."],
+[2020,"ec","La Chronique des Bridgerton","Série · Netflix","Romance en costumes, sortie pour Noël."],
+[2020,"te","Disney+ arrive en France","Streaming","Lancement en plein confinement."],
+[2020,"te","SpaceX envoie ses premiers astronautes","Crew Dragon","Premier vol habité d’une entreprise privée vers l’ISS."],
+
+[2021,"ec","Squid Game","Série · Netflix","« 1, 2, 3, soleil » version mortelle."],
+[2021,"ec","Lupin","Série · Netflix","Omar Sy en gentleman cambrioleur."],
+[2021,"ec","Arcane","Série animée · League of Legends","Animée par le studio français Fortiche."],
+[2021,"ec","Dune","Film · Denis Villeneuve","Timothée Chalamet sur Arrakis."],
+[2021,"ec","Spider-Man: No Way Home","Film · Marvel","Trois Spider-Man réunis."],
+[2021,"ec","Kaamelott – Premier volet","Film · Alexandre Astier","Arthur revient enfin, sur grand écran."],
+[2021,"tr","Wellerman","Chant de marin sur TikTok","Un postier écossais relance les sea shanties."],
+[2021,"tr","Clubhouse","Réseau social audio","Le réseau vocal sur invitation qui fait fureur… quelques mois."],
+[2021,"me","Les moufles de Bernie Sanders","Mème","Une photo de lui assis, bras croisés, détournée à l’infini."],
+[2021,"me","L’Ever Given bloque le canal de Suez","Mème et crise","Un porte-conteneurs coincé, et une petite pelleteuse en mème."],
+[2021,"me","Le ZEvent dépasse les 10 millions €","Marathon caritatif de streamers","Au profit d’Action contre la faim."],
+[2021,"mu","drivers license","Olivia Rodrigo","Son premier single, n°1 dans le monde entier."],
+[2021,"mu","MONTERO (Call Me by Your Name)","Lil Nas X","Un clip où il descend aux enfers sur une barre de pole dance."],
+[2021,"mu","Stay","The Kid LAROI & Justin Bieber","L’un des titres les plus écoutés de l’année."],
+[2021,"mu","Easy On Me","Adele","Extrait de l’album 30."],
+[2021,"mu","Santé","Stromae","Le retour de Stromae, avant l’album Multitude."],
+[2021,"ar","Une œuvre NFT vendue 69 millions $","Beeple · Christie’s","Le sommet de la folie NFT."],
+[2021,"ar","L’Arc de Triomphe empaqueté","Christo et Jeanne-Claude","Projet posthume, sous 25 000 m² de tissu argenté."],
+[2021,"te","Facebook devient Meta","Changement de nom","Mark Zuckerberg mise tout sur le métavers."],
+[2021,"te","Jeff Bezos part dans l’espace","Blue Origin","Un vol d’une dizaine de minutes."],
+[2021,"ev","JO de Tokyo, reportés d’un an","Jeux olympiques d’été","Disputés presque sans public."],
+[2021,"ev","Messi signe au PSG","Football","Il quitte le Barça en larmes."],
+[2021,"ev","Måneskin gagne l’Eurovision","Italie","Barbara Pravi termine 2e pour la France avec Voilà."],
+
+[2022,"te","ChatGPT","IA · OpenAI","Lancé fin novembre, 100 millions d’utilisateurs en deux mois."],
+[2022,"te","Elon Musk rachète Twitter","44 milliards de dollars","Il entre au siège un lavabo dans les bras."],
+[2022,"te","Les premières images de James Webb","Télescope spatial","L’univers d’une netteté jamais vue."],
+[2022,"te","Les IA qui dessinent","DALL·E 2, Midjourney","Créer une image à partir d’une phrase devient accessible à tous."],
+[2022,"jv","Wordle","Jeu de mots en ligne","Des carrés verts et jaunes partout ; racheté par le New York Times."],
+[2022,"jv","Elden Ring","Jeu · FromSoftware","Un univers co-imaginé avec George R. R. Martin."],
+[2022,"tr","BeReal","Réseau social","Une notif, deux minutes pour poster une photo sans filtre."],
+[2022,"tr","La danse de Mercredi","TikTok","La danse de Jenna Ortega, refaite sur Bloody Mary de Lady Gaga."],
+[2022,"tr","Running Up That Hill revient au sommet","Kate Bush · Stranger Things 4","Une chanson de 1985 relancée par une série."],
+[2022,"tr","Les Gentleminions","Tendance TikTok","Aller voir les Minions en costard."],
+[2022,"tr","Le « quiet quitting »","Tendance TikTok","Faire le strict minimum au travail."],
+[2022,"me","Corn Kid","« It’s corn! »","Un petit garçon fan de maïs, remixé en tube."],
+[2022,"me","Le GP Explorer de Squeezie","Course de F4 entre vidéastes","Plus d’un million de spectateurs en direct sur Twitch."],
+[2022,"mu","As It Was","Harry Styles","Extrait de l’album Harry’s House."],
+[2022,"mu","Anti-Hero","Taylor Swift","Extrait de l’album Midnights."],
+[2022,"mu","L’enfer","Stromae","Interprété en plein journal télévisé de TF1."],
+[2022,"mu","Un Verano Sin Ti","Bad Bunny · album","L’album le plus écouté de l’année sur Spotify."],
+[2022,"ec","La gifle de Will Smith","Cérémonie des Oscars","Chris Rock en fait les frais en direct."],
+[2022,"ec","Top Gun: Maverick","Film · Tom Cruise","Le retour de Maverick, 36 ans après."],
+[2022,"ec","Avatar : La Voie de l’eau","Film · James Cameron","13 ans après le premier Avatar."],
+[2022,"ec","Fin de Plus belle la vie","Série · France 3","Après 18 ans à l’antenne (avant son retour sur TF1)."],
+[2022,"ev","Argentine – France en finale du Mondial","Qatar","Triplé de Mbappé, mais Messi soulève la Coupe."],
+
+[2023,"ec","Barbenheimer","Barbie + Oppenheimer","Deux films opposés, sortis le même jour."],
+[2023,"ec","The Last of Us","Série · HBO","Pedro Pascal et Bella Ramsey."],
+[2023,"ec","Super Mario Bros. le film","Film · Illumination","Le plus gros succès de l’année pour un film d’animation."],
+[2023,"ec","Anatomie d’une chute","Film · Justine Triet","Palme d’or à Cannes."],
+[2023,"me","Le pape en doudoune blanche","Image générée par IA","Beaucoup y ont cru."],
+[2023,"me","Skibidi Toilet","Série YouTube","Des têtes qui chantent dans des toilettes."],
+[2023,"me","Les punaises de lit à Paris","Psychose nationale","Panique dans le métro, les cinémas et les TGV."],
+[2023,"tr","L’Empire romain","Tendance TikTok","« Tu penses souvent à l’Empire romain ? »"],
+[2023,"tr","Le Grimace Shake","Tendance TikTok","Un milkshake violet McDonald’s… et des mises en scène d’horreur."],
+[2023,"tr","Le « girl dinner »","Tendance TikTok","Un dîner fait de petits bouts de tout."],
+[2023,"ar","« Rizz », mot de l’année","Dictionnaire Oxford","Le charme, version génération Z."],
+[2023,"te","Twitter devient X","Réseau social","L’oiseau bleu disparaît."],
+[2023,"te","Threads","Réseau social · Meta","100 millions d’inscrits en quelques jours."],
+[2023,"mu","Flowers","Miley Cyrus","Record d’écoutes en une semaine sur Spotify."],
+[2023,"mu","La symphonie des éclairs","Zaho de Sagazan · album","Elle rafle les Victoires de la musique l’année suivante."],
+[2023,"jv","Zelda : Tears of the Kingdom","Jeu · Nintendo","Link construit des engins délirants."],
+[2023,"jv","Baldur’s Gate 3","Jeu · Larian","Jeu de l’année aux Game Awards."],
+[2023,"jv","Premier trailer de GTA VI","Rockstar","Record de vues en 24 h sur YouTube pour une vidéo hors musique."],
+[2023,"jv","Hogwarts Legacy","Jeu","Devenir élève à Poudlard."],
+[2023,"ev","Coupe du monde de rugby en France","Rugby","L’Afrique du Sud conserve son titre."],
+[2023,"ev","Couronnement de Charles III","Londres","Premier couronnement britannique depuis 1953."],
+[2023,"ev","Wembanyama drafté n°1 en NBA","San Antonio Spurs","Le prodige français débarque en NBA."],
+[2023,"ev","Taylor Swift lance l’Eras Tour","Tournée","Elle deviendra la tournée la plus lucrative de l’histoire."],
+
+[2024,"ev","JO de Paris","Jeux olympiques d’été","Cérémonie d’ouverture sur la Seine, sous la pluie."],
+[2024,"ev","Léon Marchand, 4 médailles d’or","Natation · JO","La « Marchand mania » à Paris La Défense Arena."],
+[2024,"me","Le tireur turc des JO","Yusuf Dikeç","Médaille d’argent, une main dans la poche, sans équipement spécial."],
+[2024,"ar","Aya Nakamura et la Garde républicaine","Cérémonie d’ouverture des JO","Face à l’Académie française, sur le pont des Arts."],
+[2024,"ev","Réouverture de Notre-Dame","Paris","Cinq ans après l’incendie."],
+[2024,"ev","Mbappé signe au Real Madrid","Football","Le transfert le plus attendu de la décennie."],
+[2024,"ev","L’Espagne remporte l’Euro","En Allemagne","Lamine Yamal, 17 ans, éclabousse le tournoi."],
+[2024,"me","Moo Deng","Bébé hippopotame","Un bébé hippopotame nain thaïlandais devient une star."],
+[2024,"me","Chill Guy","Mème","Un chien en pull, mains dans les poches, très détendu."],
+[2024,"tr","Brat summer","Charli XCX","Un vert criard et une attitude « brat »."],
+[2024,"tr","« Very demure, very mindful »","Tendance TikTok","Être élégant et réservé… en toutes circonstances."],
+[2024,"tr","Le chocolat de Dubaï","Tendance food","Pistache et kadayif : la tablette s’arrache."],
+[2024,"ar","« Brain rot », mot de l’année","Dictionnaire Oxford","Le cerveau ramolli par le scroll."],
+[2024,"ar","La banane de Cattelan mangée","Vendue 6,2 millions $","Son acheteur la mange quelques jours plus tard."],
+[2024,"mu","Espresso","Sabrina Carpenter","Le tube qui a lancé son été."],
+[2024,"mu","Not Like Us","Kendrick Lamar","Le point culminant du clash avec Drake."],
+[2024,"mu","APT.","ROSÉ & Bruno Mars","Inspiré d’un jeu à boire coréen."],
+[2024,"mu","Die With a Smile","Lady Gaga & Bruno Mars","Duo n°1 dans de nombreux pays."],
+[2024,"mu","Ceux qu’on était","Pierre Garnier","Le vainqueur de la Star Academy cartonne."],
+[2024,"ec","Dune : Deuxième partie","Film · Denis Villeneuve","Paul Atréides chevauche un ver des sables."],
+[2024,"ec","Vice-Versa 2","Film · Pixar","Anxiété débarque dans la tête de Riley."],
+[2024,"ec","Un p’tit truc en plus","Film · Artus","Plus de 10 millions d’entrées en France."],
+[2024,"jv","Balatro","Jeu indé","Poker + roguelike = nuits blanches."],
+[2024,"jv","Palworld","Jeu","Surnommé « Pokémon avec des armes »."],
+[2024,"te","Le Bitcoin passe les 100 000 $","Cryptomonnaie","Cap franchi début décembre."],
+[2024,"te","Apple Vision Pro","Casque · Apple","Le casque de réalité mixte d’Apple sort aux États-Unis."],
+[2024,"te","SpaceX rattrape une fusée au vol","Starship","Le booster est attrapé par les « baguettes » de sa tour."],
+
+[2025,"ec","Minecraft, le film","Film","Les « Chicken jockey ! » qui ont mis le bazar dans les salles."],
+[2025,"ec","KPop Demon Hunters","Film d’animation · Netflix","Devenu le film le plus vu de l’histoire de Netflix."],
+[2025,"ec","Zootopie 2","Film · Disney","Judy et Nick reprennent du service."],
+[2025,"mu","Golden","HUNTR/X · KPop Demon Hunters","Une chanson de film d’animation n°1 au Billboard."],
+[2025,"mu","Ordinary","Alex Warren","Un ancien créateur de contenu devenu chanteur cartonne."],
+[2025,"mu","The Life of a Showgirl","Taylor Swift · album","Annoncé dans le podcast de Travis Kelce."],
+[2025,"mu","Soleil bleu","Bleu Soleil & Luiza","Le tube surprise de l’été, propulsé par TikTok."],
+[2025,"me","Italian brainrot","Tralalero Tralala, Ballerina Cappuccina…","Des créatures absurdes générées par IA."],
+[2025,"me","« 6-7 »","Expression virale","Élue mot de l’année par Dictionary.com."],
+[2025,"tr","La folie Labubu","Peluches Pop Mart","Des petits monstres aux dents pointues accrochés à tous les sacs."],
+[2025,"tr","Les images « style Ghibli »","ChatGPT","Tout le monde transforme ses photos en dessin animé."],
+[2025,"te","DeepSeek","IA chinoise","Fait plonger les valeurs tech américaines en une journée."],
+[2025,"jv","Nintendo Switch 2","Console · Nintendo","Sortie en juin avec Mario Kart World."],
+[2025,"jv","Clair Obscur : Expedition 33","Jeu · Sandfall Interactive","Un RPG français, né à Montpellier."],
+[2025,"jv","Hollow Knight: Silksong","Jeu indé","Enfin sorti, après des années de mèmes sur son attente."],
+[2025,"ev","Le PSG remporte la Ligue des champions","Finale à Munich","5-0 contre l’Inter."],
+[2025,"ev","Dembélé Ballon d’or","Football","Sacré au Théâtre du Châtelet."],
+[2025,"ev","Kendrick Lamar au Super Bowl","Show de la mi-temps","Avec Not Like Us devant des dizaines de millions de spectateurs."],
+[2025,"ar","Cambriolage au Louvre","Joyaux de la Couronne","Des bijoux volés en quelques minutes, à l’aide d’un monte-meubles."],
+
+[2026,"ev","L’Espagne championne du monde","Finale à New York contre l’Argentine","1-0 en prolongation. Mbappé devient le meilleur buteur de l’histoire du Mondial (22 buts)."],
+[2026,"ev","JO d’hiver de Milan-Cortina","Jeux olympiques d’hiver","Record pour la France : 23 médailles, dont 8 en or."],
+[2026,"ev","Bad Bunny au Super Bowl","Show de la mi-temps","Le Portoricain assure le show de la mi-temps."],
+[2026,"jv","Sortie de GTA VI","Jeu · Rockstar","3,79 milliards de dollars le premier jour : plus gros lancement de l’histoire du divertissement."],
+[2026,"ec","Spider-Man: Brand New Day","Film · Marvel","Plus gros démarrage de l’histoire au box-office américain."],
+[2026,"ec","Avengers : Doomsday","Film · Marvel","Robert Downey Jr. revient… en Docteur Fatalis."],
+[2026,"ec","Dune : Troisième partie","Film · Denis Villeneuve","Sorti en décembre, face aux Avengers."],
+[2026,"mu","Sexy Nana","Aya Nakamura & La Rvfleuze","Chanson de l’été sur TikTok en France."],
+[2026,"mu","Le petit pêcheur","Manon Lisa","Sorti en février, devenu le tube surprise de l’été."],
+[2026,"tr","The One That Got Away revient","Katy Perry · TikTok","Un vieux titre de l’album Teenage Dream sacré chanson de l’été sur TikTok."],
+[2026,"me","Léna Situations remplit Bercy","Adieu aux vlogs d’août","Une soirée géante pour clore ses vlogs de l’été."]
+];
+const C=RAW.map((a,i)=>({id:i,y:a[0],c:a[1],t:a[2],s:a[3],d:a[4]}));
+const KEY="frise-refs-v1",BEST="frise-refs-best";
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const yOf=id=>C[id].y;
+const col=id=>CATS[C[id].c][1];
+const fits=(L,i,y)=>(i===0||yOf(L[i-1])<=y)&&(i===L.length||y<=yOf(L[i]));
+const insIdx=(L,y)=>{const k=L.findIndex(x=>yOf(x)>y);return k<0?L.length:k};
+const ins=(L,id)=>{L.splice(insIdx(L,yOf(id)),0,id)};
+const slotLbl=(L,i)=>i===0?`Avant ${yOf(L[0])}`:i===L.length?`Après ${yOf(L[i-1])}`:yOf(L[i-1])===yOf(L[i])?`En ${yOf(L[i])}`:`Entre ${yOf(L[i-1])} et ${yOf(L[i])}`;
+const defU=()=>({mode:"multi",names:["Joueur 1","Joueur 2"],target:10,tokens:true,blind:true,cats:Object.keys(CATS),sound:true});
+let U=defU(),G=null,resumable=null,AC=null;
+
+/* ---------- extraits audio (Apple Music / Deezer) ---------- */
+const AUD={
+ "Brol":"Tout oublier|Angèle","Lemonade":"Formation|Beyoncé","Un Verano Sin Ti":"Tití Me Preguntó|Bad Bunny",
+ "The Life of a Showgirl":"The Fate of Ophelia|Taylor Swift","Old Town Road (remix)":"Old Town Road Remix|Lil Nas X",
+ "Friday":"Friday|Rebecca Black","What Does the Fox Say?":"The Fox|Ylvis","PPAP (Pen-Pineapple-Apple-Pen)":"PPAP|Pikotaro",
+ "Le Harlem Shake":"Harlem Shake|Baauer","Kiki Challenge":"In My Feelings|Drake","Le skateur de « Dreams »":"Dreams|Fleetwood Mac",
+ "Wellerman":"Wellerman|Nathan Evans","Running Up That Hill revient au sommet":"Running Up That Hill|Kate Bush",
+ "La danse de Mercredi":"Bloody Mary|Lady Gaga","Brat summer":"360|Charli xcx","The One That Got Away revient":"The One That Got Away|Katy Perry",
+ "Dumb Ways to Die":"Dumb Ways to Die|Tangerine Kitty","Coffin Dance":"Astronomia|Vicetone","Mannequin Challenge":"Black Beatles|Rae Sremmurd",
+ "Conchita Wurst gagne l’Eurovision":"Rise Like a Phoenix|Conchita Wurst","Måneskin gagne l’Eurovision":"Zitti e buoni|Måneskin",
+ "La Reine des neiges":"Libérée délivrée|Anaïs Delva","Gangnam Style « casse » le compteur YouTube":"Gangnam Style|PSY"
+};
+const AKEY="frise-refs-audio";
+const audio=new Audio();audio.preload="auto";
+let AU={id:null,st:"na"},AUDIO_OFF=false;
+const SRC={it:true,dz:true},inflight={};
+const aCache=Object.assign({},ls.get(AKEY)||{});
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const STOP=new Set(["the","le","la","les","and","et","de","des","du","feat","ft","of","x"]);
+const primary=s=>s.split(" · ")[0].split(/\s+(?:feat\.|&|et|x)\s+|,\s*/)[0].trim();
+function specOf(id){const c=C[id];if(AUD[c.t])return AUD[c.t];if(c.c!=="mu")return null;return c.t.replace(/\s*\(.*?\)\s*/g," ").trim()+"|"+primary(c.s)}
+function jsonp(url,ms=7000){
+  return new Promise((res,rej)=>{
+    const cb="__fr"+Math.random().toString(36).slice(2),s=document.createElement("script");let done=false;
+    const end=()=>{done=true;clearTimeout(t);window[cb]=function(){};s.remove()};
+    const t=setTimeout(()=>{if(!done){end();rej(new Error("timeout"))}},ms);
+    window[cb]=d=>{if(!done){end();res(d)}};
+    s.onerror=()=>{if(!done){end();rej(new Error("net"))}};
+    s.src=url+"&callback="+cb;document.head.appendChild(s);
+  });
+}
+function pickBest(list,title,artist){
+  const tw=norm(title).split(" ").filter(w=>w.length>1&&!STOP.has(w));
+  const aw=norm(artist).split(" ").filter(w=>w.length>1&&!STOP.has(w));
+  let best=null,bs=-1e9;
+  for(const r of list){
+    const rt=norm(r.t),ra=" "+norm(r.a)+" ";
+    if(/karaoke|instrumental|tribute|made famous|in the style|cover version|8 bit|lullaby|piano version/.test(rt+" "+ra))continue;
+    if(!aw.some(w=>ra.includes(" "+w+" ")))continue;
+    const rw=rt.split(" "),hit=tw.filter(w=>rw.includes(w)).length;
+    if(tw.length&&hit/tw.length<.5)continue;
+    const sc=hit/(tw.length||1)*10-rw.length*.05;
+    if(sc>bs){bs=sc;best=r}
+  }
+  return best;
+}
+const probeP=Promise.all([
+  jsonp("https://itunes.apple.com/search?term=daft+punk&media=music&entity=song&limit=1",6000).then(()=>1,()=>0),
+  jsonp("https://api.deezer.com/search?q=daft+punk&limit=1&output=jsonp",6000).then(()=>1,()=>0)
+]).then(([a,b])=>{SRC.it=!!a;SRC.dz=!!b;AUDIO_OFF=!a&&!b;
+  if(AUDIO_OFF&&!G&&$("setup")){const a2=document.activeElement&&document.activeElement.id;renderSetup();const e=a2&&$(a2);if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}
+});
+function findPreview(spec){
+  if(spec in aCache)return Promise.resolve(aCache[spec]);
+  if(inflight[spec])return inflight[spec];
+  const [title,artist]=spec.split("|"),q=encodeURIComponent(title+" "+artist);
+  return inflight[spec]=(async()=>{
+    let u=null,keep=false;
+    if(SRC.it){try{const d=await jsonp(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=25&country=FR`);
+      const b=pickBest((d.results||[]).filter(r=>r.previewUrl).map(r=>({t:r.trackName||"",a:r.artistName||"",u:r.previewUrl})),title,artist);
+      if(b){u=b.u;keep=true}}catch(e){}}
+    if(!u&&SRC.dz){try{const d=await jsonp(`https://api.deezer.com/search?q=${q}&limit=25&output=jsonp`);
+      const b=pickBest((d.data||[]).filter(r=>r.preview).map(r=>({t:r.title||"",a:(r.artist&&r.artist.name)||"",u:r.preview})),title,artist);
+      if(b)u=b.u}catch(e){}}
+    delete inflight[spec];aCache[spec]=u;
+    if(keep){const sv=ls.get(AKEY)||{};sv[spec]=u;ls.set(AKEY,sv)}
+    return u;
+  })();
+}
+const blindCard=()=>!!(G&&G.card!=null&&U.blind&&C[G.card].c==="mu"&&!G.hint&&!AUDIO_OFF&&!(AU.id===G.card&&AU.st==="none"));
+const hasAudio=id=>!!specOf(id)&&!AUDIO_OFF&&!(AU.id===id&&AU.st==="none");
+function stopAudio(){try{audio.pause()}catch(e){}if(audio.getAttribute("src")){audio.removeAttribute("src");try{audio.load()}catch(e){}}AU={id:null,st:"na"}}
+function loadAudio(auto){
+  stopAudio();
+  if(!G||G.card==null||G.phase==="end")return;
+  const id=G.card,spec=specOf(id);if(!spec)return;
+  AU={id,st:AUDIO_OFF?"none":"loading"};if(AUDIO_OFF)return;
+  probeP.then(()=>AUDIO_OFF?null:findPreview(spec)).then(u=>{
+    if(!G||G.card!==id)return;
+    if(!u){const wasBlind=blindCard();AU={id,st:"none"};if(wasBlind||G.phase!=="end")show();return}
+    audio.src=u;AU={id,st:"ready"};syncPlayer();
+    if(auto&&blindCard()&&G.phase==="place")audio.play().catch(()=>{});
+  });
+  const nxt=G.deck[G.deck.length-1];if(nxt!=null&&specOf(nxt))probeP.then(()=>{if(!AUDIO_OFF)findPreview(specOf(nxt))});
+}
+const PST={loading:"Chargement de l’extrait…",ready:"Extrait de 30 s",paused:"En pause",playing:"Lecture…"};
+function syncBar(){const p=audio.duration?audio.currentTime/audio.duration*100:0;document.querySelectorAll(".pbar b").forEach(b=>{b.style.width=p+"%"})}
+function syncPlayer(){document.querySelectorAll(".player").forEach(el=>{const on=+el.dataset.id===AU.id;el.dataset.st=on?AU.st:"na";const t=el.querySelector(".pst");if(t)t.textContent=on?(PST[AU.st]||""):""});syncBar()}
+audio.addEventListener("playing",()=>{if(AU.id!=null){AU.st="playing";syncPlayer()}});
+audio.addEventListener("pause",()=>{if(AU.st==="playing"){AU.st="paused";syncPlayer()}});
+audio.addEventListener("ended",()=>{if(AU.id!=null){AU.st="paused";syncPlayer()}});
+audio.addEventListener("timeupdate",syncBar);
+audio.addEventListener("error",()=>{if(AU.id!=null&&audio.getAttribute("src")&&G){const wasBlind=blindCard();AU.st="none";if(wasBlind)show();else syncPlayer()}});
+const playerHTML=id=>specOf(id)?`<div class="player" data-id="${id}" data-st="na"><button class="pbtn" data-a="play" aria-label="Lire ou mettre en pause l’extrait"><svg class="i-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg></button><div class="pw"><div class="pbar"><b></b></div><span class="pst"></span></div></div>`:"";
+const GEN=new Set(["Mème","Mème vidéo","Vidéo virale","Tendance TikTok","TikTok","Défi","Défi viral","Défi vidéo","Défi caritatif","Expression virale","Animation virale","Réseau social","Jeu","Jeu mobile","Jeu indé","Film","Série","Football","Rugby","Tournée","Objet tendance","Tendance food","Tendance photo","Cryptomonnaie","Streaming","Débat audio","Rumeur planétaire","Psychose nationale","Mème et crise","Image générée par IA","Série YouTube","Fonction Instagram","Changement de nom","Restauration ratée","Street art","Bébé hippopotame","Paris"]);
+function ytq(c){
+  if(c.c==="mu")return `${c.t.replace(/\s*\(.*?\)\s*/g," ").trim()} ${primary(c.s)} clip officiel`;
+  const p=c.s.split(" · "),ctx=p.length>1?p[p.length-1]:(GEN.has(c.s)?"":c.s);
+  const suf=/^(Film|Série)/.test(c.s)?"bande annonce":/^(Jeu|Console)/.test(c.s)?"trailer":"";
+  return [c.t.replace(/[«»]/g,""),ctx,suf].filter(Boolean).join(" ");
+}
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+
+function sfx(k){
+  if(!U.sound)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    const t0=AC.currentTime,seq=k==="good"?[[660,0],[880,.09],[1320,.18]]:[[240,0],[170,.13]];
+    seq.forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==="good"?"triangle":"square";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(k==="good"?.2:.08,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+t+.24);o.connect(g);g.connect(AC.destination);o.start(t0+t);o.stop(t0+t+.26)});
+  }catch(e){}
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const o=document.createElement("div");o.className="conf";
+  const cs=Object.values(CATS).map(c=>c[1]);
+  for(let i=0;i<40;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.3)+"s";s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--r",(Math.random()*720-360)+"deg");o.appendChild(s)}
+  document.body.appendChild(o);setTimeout(()=>o.remove(),2200);
+}
+
+function start(){
+  const ids=C.filter(c=>U.cats.includes(c.c)).map(c=>c.id);
+  if(ids.length<12)return;
+  const deck=shuffle(ids);
+  const solo=U.mode==="solo";
+  const names=solo?["Toi"]:U.names.map((n,i)=>n.trim()||`Joueur ${i+1}`);
+  G={mode:U.mode,tokens:!solo&&U.tokens,target:U.target,deck,disc:[],players:names.map(n=>({n,line:[deck.pop()],tk:2})),cur:0,card:null,pick:null,guess:"",ch:[],chooser:null,phase:"place",res:null,lives:3,winner:null,over:false,quit:false,fx:null,turn:1};
+  draw();
+}
+function draw(){
+  if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[]}
+  G.pick=null;G.guess="";G.ch=[];G.chooser=null;G.res=null;G.hint=false;
+  if(!G.deck.length){G.card=null;G.over=true;G.phase="end";finish();return false}
+  G.card=G.deck.pop();G.phase="place";G.fx="enter";return true;
+}
+function reveal(){
+  const p=G.players[G.cur],id=G.card,y=yOf(id),before=p.line.slice();
+  const ok=fits(before,G.pick,y);
+  const exact=parseInt(G.guess,10)===y;
+  let thief=null;
+  if(ok)ins(p.line,id);
+  else{const w=G.ch.find(c=>fits(before,c.slot,y));if(w){thief=w.p;ins(G.players[w.p].line,id)}else G.disc.push(id)}
+  let bonus="";
+  if(exact){
+    if(G.mode==="solo"){if(G.lives<3){G.lives++;bonus="vie"}else bonus="pile"}
+    else if(G.tokens){if(p.tk<5){p.tk++;bonus="jeton"}else bonus="pile"}
+    else bonus="pile";
+  }
+  if(G.mode==="solo"&&!ok)G.lives--;
+  G.res={ok,thief,exact,bonus,y,before,pick:G.pick};
+  G.phase="reveal";G.fx="flip";
+  sfx(ok?"good":"bad");if(ok)setTimeout(confetti,450);
+  checkEnd();
+}
+function buy(){
+  const p=G.players[G.cur];if(!G.tokens||p.tk<3)return;
+  p.tk-=3;const before=p.line.slice();ins(p.line,G.card);
+  G.res={ok:true,buy:true,y:yOf(G.card),before,pick:null};G.phase="reveal";G.fx="flip";sfx("good");
+  checkEnd();
+}
+function skip(){
+  const p=G.players[G.cur];if(!G.tokens||p.tk<1)return;
+  p.tk--;G.disc.push(G.card);draw();
+}
+function checkEnd(){
+  if(G.mode==="solo"){if(G.lives<=0)G.over=true;return}
+  const order=[G.cur,...G.players.map((_,i)=>i)];
+  const w=order.find(i=>G.players[i].line.length>=G.target);
+  if(w!=null)G.winner=w;
+}
+function finish(){
+  if(G.mode==="solo"){const sc=G.players[0].line.length-1,b=ls.get(BEST)||0;G.best=Math.max(b,sc);G.record=sc>b&&sc>0;ls.set(BEST,G.best)}
+}
+function next(){
+  if(G.winner!=null||G.over){G.phase="end";finish();return}
+  if(G.mode!=="solo")G.cur=(G.cur+1)%G.players.length;
+  G.turn++;draw();
+}
+
+/* ---------- rendu ---------- */
+function show(){
+  const inGame=!!G;
+  $("home").hidden=inGame;$("game").hidden=!inGame;
+  if(inGame)renderGame();else renderSetup();
+  save();
+}
+function save(){
+  if(G)ls.set(KEY,{U,G});else ls.set(KEY,{U,G:null});
+}
+function renderSetup(){
+  const multi=U.mode==="multi";
+  const count=C.filter(c=>U.cats.includes(c.c)).length;
+  const best=ls.get(BEST)||0;
+  const players=U.names.map((n,i)=>`<div class="pl-row"><input id="p${i}" data-i="${i}" value="${esc(n)}" maxlength="16" autocomplete="off" aria-label="Nom du joueur ${i+1}">${U.names.length>2?`<button class="ghost" data-a="delp" data-v="${i}" aria-label="Retirer ${esc(n)}">×</button>`:""}</div>`).join("");
+  $("setup").innerHTML=`
+  ${resumable?`<div class="resume"><span>Une partie est en cours (${resumable.players.length>1?resumable.players.map(p=>esc(p.n)).join(", "):"solo"}).</span><button class="btn" data-a="resume">Reprendre</button><button class="lnk" data-a="forget" style="color:var(--aink)">Oublier</button></div>`:""}
+  <div class="sg">
+    <div>
+      <h2>Préparer la partie</h2>
+      <div class="seg" role="group" aria-label="Mode de jeu">
+        <button data-a="mode" data-v="multi" aria-pressed="${multi}">À plusieurs</button>
+        <button data-a="mode" data-v="solo" aria-pressed="${!multi}">Solo</button>
+      </div>
+      ${multi?`
+      <h3>Joueurs ou équipes <small>${U.names.length} / 8</small></h3>
+      ${players}
+      ${U.names.length<8?`<button class="ghost" data-a="addp">+ Ajouter un joueur</button>`:""}
+      <div class="opt">
+        <div><div style="font-weight:500">Cartes pour gagner</div>
+          <div class="step"><button data-a="tgt" data-v="-1" aria-label="Moins de cartes">−</button><output class="yr" aria-live="polite">${U.target}</output><button data-a="tgt" data-v="1" aria-label="Plus de cartes">+</button></div></div>
+        <button class="tog" data-a="tok" aria-pressed="${U.tokens}"><i></i><span>Jetons : passer, contester, échanger</span></button>
+      </div>`:`
+      <p class="note" style="font-size:17px;color:#fff;max-width:30em">Trois vies. Chaque erreur en coûte une, l’année exacte en rend une. Jusqu’où ira ta frise ?</p>
+      <p class="note">Ton record : <b class="yr" style="font-size:26px;color:var(--acc)">${best}</b> carte${best>1?"s":""} placée${best>1?"s":""}</p>`}
+      <div class="opt"><button class="tog" data-a="blind" aria-pressed="${U.blind}"><i></i><span>Blind test musique : on écoute un extrait de 30 s avant de voir le titre</span></button></div>
+      ${AUDIO_OFF?`<p class="note">Extraits audio indisponibles ici (pas de connexion, ou page ouverte depuis Claude). Les titres des musiques s’afficheront normalement.</p>`:""}
+    </div>
+    <div>
+      <h3 style="margin-top:0">Catégories <small>${count} cartes en jeu sur ${C.length}</small></h3>
+      <div class="cats">${Object.entries(CATS).map(([k,[nm,cl]])=>`<button class="ct" data-a="cat" data-v="${k}" aria-pressed="${U.cats.includes(k)}" style="--k:${cl}"><i></i>${nm}<small>${C.filter(c=>c.c===k).length}</small></button>`).join("")}</div>
+      <div class="go">
+        <button class="btn" data-a="go" ${count<12?"disabled":""}>Lancer la partie</button>
+        <button class="lnk" data-a="rules">Lire les règles</button>
+      </div>
+      ${count<12?`<p class="warn">Active au moins une catégorie de plus.</p>`:""}
+    </div>
+  </div>`;
+}
+function fcard(id,cls="",em=""){
+  const c=C[id];
+  return `<div class="fc ${cls}" style="--k:${col(id)}"><b class="yr">${c.y}</b><span>${esc(c.t)}</span>${em?`<em>${em}</em>`:""}</div>`;
+}
+function slotBtn(i,L){
+  const lb=slotLbl(L,i),picked=G.pick===i,c=G.ch.find(x=>x.slot===i);
+  let cls="slot",inner=`<span class="pl" aria-hidden="true">+</span>`,dis=false,who="";
+  if(picked){cls+=" pick";inner=`<span class="pl yr" aria-hidden="true">?</span>`;if(G.phase==="contest"){dis=true;who=G.players[G.cur].n+" · "}}
+  else if(c){cls+=" mk";inner=`<span class="pl" aria-hidden="true">${esc(G.players[c.p].n.charAt(0).toUpperCase())}</span>`;dis=true;who=G.players[c.p].n+" · "}
+  else if(G.phase==="contest")dis=G.chooser==null;
+  return `<button class="${cls}" data-a="slot" data-v="${i}" ${dis?"disabled":""} aria-label="${esc(who+lb)}" title="${esc(lb)}">${inner}<span class="lb">${esc(who+lb)}</span></button>`;
+}
+function lineHTML(){
+  const p=G.players[G.cur];
+  if(G.phase==="reveal"){
+    const r=G.res;
+    if(r.ok)return p.line.map(id=>fcard(id,id===G.card?"new":"",id===G.card?(r.buy?"Échangée":"+1"):"")).join("");
+    const b=r.before,k=insIdx(b,r.y);let h="";
+    for(let i=0;i<=b.length;i++){
+      if(i===r.pick)h+=`<div class="slot x mk"><span class="pl" aria-hidden="true">×</span><span class="lb">Ton choix : ${esc(slotLbl(b,i))}</span></div>`;
+      if(i===k)h+=fcard(G.card,"ghost","Sa place");
+      if(i<b.length)h+=fcard(b[i]);
+    }
+    return h;
+  }
+  const L=p.line;let h="";
+  for(let i=0;i<=L.length;i++){h+=slotBtn(i,L);if(i<L.length)h+=fcard(L[i])}
+  return h;
+}
+function drawCard(cls){
+  const c=C[G.card],k=CATS[c.c],blind=blindCard()&&G.phase!=="reveal",au=hasAudio(c.id);
+  const front=blind?`<span class="tag">${k[0]}</span><h2>Titre mystère</h2><p>Écoute l’extrait, puis place-le sur ta frise.</p>${playerHTML(c.id)}`
+    :`<span class="tag">${k[0]}</span><h2>${esc(c.t)}</h2><p>${esc(c.s)}</p>${au&&G.phase!=="reveal"?playerHTML(c.id):`<div class="q yr" aria-hidden="true">?</div>`}`;
+  return `<div class="draw ${cls}" id="dc" style="--k:${k[1]}"><div class="in">
+    <div class="face front">${front}</div>
+    <div class="face back" aria-hidden="${G.phase!=="reveal"}"><span class="tag">${k[0]}</span><div class="big yr">${c.y}</div><h3>${esc(c.t)}</h3>${c.c==="mu"?`<p>${esc(c.s)}</p>`:""}<p class="d">${esc(c.d)}</p></div>
+  </div></div>`;
+}
+function chips(){
+  if(G.mode==="solo"){
+    const p=G.players[0];
+    return `<div class="chip on"><span class="nm">Solo</span><span class="ct2">${p.line.length} carte${p.line.length>1?"s":""} sur la frise</span><div class="hearts" aria-label="${G.lives} vies">${"♥".repeat(Math.max(0,G.lives))}<s>${"♥".repeat(Math.max(0,3-G.lives))}</s></div></div>`;
+  }
+  return G.players.map((p,i)=>`<div class="chip ${i===G.cur&&G.phase!=="end"?"on":""}"><span class="nm">${esc(p.n)}</span><span class="ct2">${p.line.length}/${G.target}<span class="meter"><b style="width:${Math.min(100,p.line.length/G.target*100)}%"></b></span></span>${G.tokens?`<div class="coins" aria-label="${p.tk} jetons">${"<i></i>".repeat(p.tk)}</div>`:""}</div>`).join("");
+}
+function turnPanel(){
+  const p=G.players[G.cur],c=C[G.card],L=p.line,solo=G.mode==="solo";
+  const blind=blindCard(),au=hasAudio(c.id);
+  const listen=c.c==="mu"&&!au?`<a class="ghost" href="${yt(c.t+" "+primary(c.s))}" target="_blank" rel="noopener">Écouter sur YouTube</a>`:"";
+  const off=c.c==="mu"&&AUDIO_OFF?`<p class="note2">Extraits audio indisponibles ici (pas de connexion, ou page ouverte depuis Claude) : le titre est affiché.</p>`:c.c==="mu"&&AU.id===c.id&&AU.st==="none"?`<p class="note2">Pas d’extrait trouvé pour ce titre : il est affiché directement.</p>`:"";
+  const hint=blind?`<button class="ghost" data-a="hint">Voir le titre</button>`:"";
+  if(G.phase==="place"){
+    const first=L.length===1,y0=first?yOf(L[0]):0,what=blind?"ce son":"cette référence";
+    return `<h2>${solo?`Carte n°${G.turn}`:`Au tour de ${esc(p.n)}`}</h2>
+    <p>${first?`${blind?"Ce son est-il plus vieux":"Cette référence est-elle plus vieille"} ou ${blind?"plus récent":"plus récente"} que <b>${y0}</b> ?`:`Où va ${what} sur ta frise ? Touche un emplacement ci-dessous.`}</p>${off}
+    ${first?`<div class="acts duo"><button class="btn ${G.pick===0?"on":""}" data-a="slot" data-v="0">Plus vieux que ${y0}</button><button class="btn ${G.pick===1?"on":""}" data-a="slot" data-v="1">Plus récent que ${y0}</button></div>`:
+      `<p>${G.pick!=null?`Ton choix : <b>${esc(slotLbl(L,G.pick))}</b>`:`Aucun emplacement choisi pour l’instant.`}</p>`}
+    <div class="gs"><label for="guess">Bonus : l’année exacte ? <small>${solo?"(+1 vie)":G.tokens?"(+1 jeton)":"(pour la gloire)"}</small></label><input id="guess" type="number" inputmode="numeric" min="2010" max="2026" placeholder="ex. 2016" value="${esc(G.guess)}"></div>
+    <div class="acts">
+      <button class="btn" data-a="val" ${G.pick==null?"disabled":""}>Valider</button>
+      ${listen}${hint}
+      ${G.tokens?`<button class="ghost" data-a="skip" ${p.tk<1?"disabled":""}>Passer · 1 jeton</button><button class="ghost" data-a="buy" ${p.tk<3?"disabled":""}>Échanger · 3 jetons</button>`:""}
+    </div>`;
+  }
+  if(G.phase==="contest"){
+    const others=G.players.map((q,i)=>({q,i})).filter(o=>o.i!==G.cur);
+    return `<h2>Quelqu’un conteste ?</h2>
+    <p>${esc(p.n)} place la carte <b>${esc(slotLbl(L,G.pick))}</b>. Un autre joueur pense que c’est ailleurs ? Ça coûte 1 jeton, et s’il a raison, il vole la carte.</p>
+    <div class="acts">${others.map(({q,i})=>{const done=G.ch.some(x=>x.p===i);return `<button class="ghost ${G.chooser===i?"on":""}" data-a="chal" data-v="${i}" ${q.tk<1||done?"disabled":""}>${esc(q.n)}${done?" a contesté":" conteste"}</button>`}).join("")}</div>
+    ${G.chooser!=null?`<p><b>${esc(G.players[G.chooser].n)}</b> : touche un autre emplacement sur la frise de ${esc(p.n)}. <button class="lnk" data-a="chalx">Annuler</button></p>`:""}
+    ${G.ch.length?`<ul class="bets">${G.ch.map(x=>`<li><b>${esc(G.players[x.p].n)}</b> mise sur ${esc(slotLbl(L,x.slot))}</li>`).join("")}</ul>`:""}
+    <div class="acts"><button class="btn" data-a="rev">Révéler la carte</button>${listen}${hint}</div>`;
+  }
+  const r=G.res,end=G.winner!=null||G.over;
+  const nextName=G.players[(G.cur+1)%G.players.length].n;
+  const title=r.buy?"Carte échangée":r.ok?"Bien placé !":r.thief!=null?`Volée par ${esc(G.players[r.thief].n)} !`:"Raté !";
+  const txt=r.buy?`3 jetons contre la carte : elle rejoint ta frise en ${r.y}.`:r.ok?`C’était bien <b>${r.y}</b>. La carte rejoint ${solo?"ta":"la"} frise${solo?"":" de "+esc(p.n)}.`:r.thief!=null?`C’était <b>${r.y}</b>. ${esc(G.players[r.thief].n)} avait vu juste : la carte part sur sa frise.`:`C’était <b>${r.y}</b>. La carte part à la défausse${solo?", et tu perds une vie":""}.`;
+  const bonus=r.exact?(r.bonus==="vie"?"Année exacte : une vie regagnée !":r.bonus==="jeton"?"Année exacte : +1 jeton !":"Année exacte, bravo !"):"";
+  return `<h2 class="${r.ok?"g":"b"}">${title}</h2>
+    <p>${txt}</p>${bonus?`<p><b style="color:var(--acc)">${bonus}</b></p>`:""}
+    <div class="acts"><button class="btn" data-a="next" id="nextb">${end?"Voir le résultat":solo?"Carte suivante":`Au tour de ${esc(nextName)}`}</button><a class="ghost" href="${yt(ytq(c))}" target="_blank" rel="noopener">${c.c==="mu"?"Voir le clip":"Voir la vidéo"}</a></div>
+    ${au?playerHTML(c.id):""}`;
+}
+function renderGame(){
+  const root=$("gameroot");
+  const top=`<div class="top"><div class="wrap">
+    <div class="bar">
+      <span class="brand">La Frise des Refs</span>
+      ${G.quit?`<span class="quitq">Quitter la partie ? <button class="ghost" data-a="quityes">Oui</button><button class="ghost" data-a="quitno">Non</button></span>`:
+      `<button class="ghost" data-a="rules">Règles</button><button class="ghost" data-a="sound" aria-pressed="${U.sound}">Son : ${U.sound?"oui":"non"}</button><button class="ghost" data-a="quit">Quitter</button>`}
+    </div>
+    <div class="sb">${chips()}</div>
+  </div></div>`;
+  if(G.phase==="end"){root.innerHTML=top+endHTML();return}
+  const fx=G.fx;G.fx=null;
+  const cls=G.phase==="reveal"?(fx==="flip"?"":"flip"):(fx==="enter"?"enter":"");
+  const p=G.players[G.cur];
+  root.innerHTML=top+`<div class="wrap stage">${drawCard(cls)}<div class="turn" aria-live="polite">${turnPanel()}</div></div>
+  <section class="fr"><div class="wrap"><h3>${G.mode==="solo"?"Ta frise":`La frise de ${esc(p.n)}`}<small>${p.line.length} carte${p.line.length>1?"s":""}${G.mode==="solo"?"":` · objectif ${G.target}`}</small></h3><div class="line">${lineHTML()}</div></div></section>`;
+  syncPlayer();
+  if(fx==="flip"){const d=$("dc");requestAnimationFrame(()=>requestAnimationFrame(()=>d&&d.classList.add("flip")));setTimeout(()=>$("nextb")?.focus({preventScroll:true}),800)}
+}
+function endHTML(){
+  if(G.mode==="solo"){
+    const p=G.players[0],sc=p.line.length-1;
+    return `<div class="wrap endw"><h2>${sc} carte${sc>1?"s":""} placée${sc>1?"s":""}</h2>
+    <p>${G.record?"Nouveau record !":`Ton record : ${G.best||sc} carte${(G.best||sc)>1?"s":""}.`} ${G.card==null?"Tu as épuisé toutes les cartes, chapeau.":""}</p>
+    <div class="acts"><button class="btn" data-a="again">Rejouer</button><button class="ghost" data-a="home">Accueil</button></div></div>
+    <section class="fr"><div class="wrap"><h3>Ta frise</h3><div class="line">${p.line.map(id=>fcard(id)).join("")}</div></div></section>`;
+  }
+  const rank=G.players.map((p,i)=>({p,i})).sort((a,b)=>(b.i===G.winner)-(a.i===G.winner)||b.p.line.length-a.p.line.length);
+  const w=rank[0].p;
+  return `<div class="wrap endw"><h2>${esc(w.n)} gagne !</h2>
+    <p>${G.winner!=null?`Première frise à ${G.target} cartes.`:"Plus de cartes dans la pioche : la plus longue frise l’emporte."}</p>
+    <ol class="rank">${rank.map((o,k)=>`<li><span class="yr">${k+1}</span>${esc(o.p.n)}<span>${o.p.line.length} carte${o.p.line.length>1?"s":""}</span></li>`).join("")}</ol>
+    <div class="acts"><button class="btn" data-a="again">Rejouer</button><button class="ghost" data-a="home">Accueil</button></div></div>
+    <section class="fr"><div class="wrap"><h3>La frise de ${esc(w.n)}</h3><div class="line">${w.line.map(id=>fcard(id)).join("")}</div></div></section>`;
+}
+
+/* ---------- actions ---------- */
+function act(a,v){
+  const n=v==null?null:+v,before=G?G.card:undefined;
+  switch(a){
+    case "play":
+      if(AU.st==="playing")audio.pause();
+      else if(AU.st==="ready"||AU.st==="paused"){if(audio.ended)audio.currentTime=0;audio.play().catch(()=>{})}
+      return;
+    case "hint":G.hint=true;break;
+    case "blind":U.blind=!U.blind;break;
+    case "mode":U.mode=v;break;
+    case "addp":if(U.names.length<8)U.names.push(`Joueur ${U.names.length+1}`);break;
+    case "delp":if(U.names.length>2)U.names.splice(n,1);break;
+    case "tgt":U.target=Math.max(5,Math.min(20,U.target+n));break;
+    case "tok":U.tokens=!U.tokens;break;
+    case "cat":U.cats=U.cats.includes(v)?U.cats.filter(c=>c!==v):[...U.cats,v];break;
+    case "go":resumable=null;start();window.scrollTo({top:0});break;
+    case "resume":G=resumable;resumable=null;break;
+    case "forget":resumable=null;ls.set(KEY,{U,G:null});break;
+    case "rules":{const r=$("rules");r.hidden=!r.hidden;if(!r.hidden){r.scrollTop=0;r.querySelector(".btn").focus({preventScroll:true})}return}
+    case "sound":U.sound=!U.sound;break;
+    case "quit":G.quit=true;break;
+    case "quitno":G.quit=false;break;
+    case "quityes":G=null;resumable=null;break;
+    case "home":G=null;resumable=null;break;
+    case "again":start();window.scrollTo({top:0});break;
+    case "slot":
+      if(G.phase==="place")G.pick=n;
+      else if(G.phase==="contest"&&G.chooser!=null&&n!==G.pick&&!G.ch.some(x=>x.slot===n)){G.ch.push({p:G.chooser,slot:n});G.players[G.chooser].tk--;G.chooser=null}
+      break;
+    case "val":
+      if(G.pick==null)return;
+      if(G.tokens&&G.players.some((q,i)=>i!==G.cur&&q.tk>0))G.phase="contest";else reveal();
+      break;
+    case "chal":G.chooser=G.chooser===n?null:n;break;
+    case "chalx":G.chooser=null;break;
+    case "rev":G.chooser=null;reveal();break;
+    case "skip":skip();break;
+    case "buy":buy();break;
+    case "next":next();window.scrollTo({top:0,behavior:"smooth"});break;
+    default:return;
+  }
+  if(!G||G.phase==="end")stopAudio();
+  else if(G.card!==before)loadAudio(true);
+  show();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v)});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="guess"&&G){G.guess=t.value.slice(0,4);save()}
+  else if(t.dataset&&t.dataset.i!=null&&!G){U.names[+t.dataset.i]=t.value;save()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("rules").hidden){$("rules").hidden=true}
+  if(e.key==="Enter"&&e.target.id==="guess"&&G&&G.pick!=null){act("val")}
+});
+$("rules").addEventListener("click",e=>{if(e.target.id==="rules")e.target.hidden=true});
+
+function sane(u){
+  const d=defU();if(!u||typeof u!=="object")return d;
+  const r=Object.assign(d,u);
+  if(!Array.isArray(r.names)||r.names.length<2)r.names=d.names;
+  r.names=r.names.slice(0,8).map(String);
+  if(!Array.isArray(r.cats))r.cats=d.cats;
+  r.cats=r.cats.filter(c=>CATS[c]);
+  r.target=Math.max(5,Math.min(20,+r.target||10));
+  if(r.mode!=="solo")r.mode="multi";
+  return r;
+}
+function okG(g){return g&&Array.isArray(g.players)&&g.players.length&&Array.isArray(g.deck)&&g.players.every(p=>Array.isArray(p.line)&&p.line.every(id=>C[id]))&&(g.card==null||C[g.card])}
+function boot(d){
+  d=d||{};
+  const saved=ls.get(KEY);
+  U=sane(d.U||saved?.U);
+  if(okG(d.G)){G=d.G;G.fx=null}
+  else{G=null;resumable=okG(saved?.G)&&saved.G.phase!=="end"?saved.G:null}
+  if(G&&G.phase!=="end")loadAudio(false);
+  show();
+}
+window.claude?.hot?.snapshot?.(()=>({U,G}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
