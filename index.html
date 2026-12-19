@@ -1414,7 +1414,9 @@ function boot(d){
   if(G&&G.phase!=="end")loadMedia(false);
   show();
 }
-
+window.claude?.hot?.snapshot?.(()=>({U,G}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
 </script>
 </body>
 </html>
