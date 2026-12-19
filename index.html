@@ -50,13 +50,13 @@ button{cursor:pointer}
 @media(max-width:620px){.fan .mini:nth-child(1),.fan .mini:nth-child(6){display:none}.axis span:nth-child(even){display:none}.fan{gap:6px;padding-top:48px}.mini{width:calc((100% - 18px)/4);padding:8px}.mini b{font-size:26px}.mini.q{transform:translateY(-34px) rotate(6deg)}.mini.q b{font-size:46px}}
 </style>
 <div class="wrap hero">
-  <h1>La Frise des Refs</h1>
+  <h1>T'as la ref ?</h1>
   <p class="lead">Un son, un mème, une trend TikTok, un film, une expo, une gourmandise, un exploit sportif… Plus vieux ? Plus récent ? Entre les deux ? Range les références de 2010 à aujourd’hui sur ta frise, comme à Hitster.</p>
   <div class="fan" aria-hidden="true">
     <div class="mini" style="--k:#5cc8ff;--rot:-4deg"><b class="yr">2010</b><span>Lancement d’Instagram</span></div>
     <div class="mini" style="--k:#ff5fa2;--rot:3deg"><b class="yr">2012</b><span>Gangnam Style</span></div>
     <div class="mini" style="--k:#22d6c6;--rot:-2deg"><b class="yr">2014</b><span>Ice Bucket Challenge</span></div>
-    <div class="mini q"><b class="yr">?</b><span>Pokémon GO</span></div>
+    <div class="mini q"><b class="yr">?</b><span>Record du monde de tiramisu</span></div>
     <div class="mini" style="--k:#ff9a3c;--rot:4deg"><b class="yr">2020</b><span>Premier confinement en France</span></div>
     <div class="mini" style="--k:#ff6b4a;--rot:-3deg"><b class="yr">2023</b><span>Barbenheimer</span></div>
   </div>
@@ -260,7 +260,6 @@ button{cursor:pointer}
     <li>En blind test, le titre reste caché : on écoute, on place, puis on découvre le titre, l’artiste et l’année. Le bouton « Voir le titre » sert d’indice si personne ne trouve.</li>
     <li>Le bouton « Voir la vidéo » ouvre YouTube pour regarder le clip, le mème, le but ou la bande-annonce avant de placer la carte. YouTube affiche parfois la date : on ne regarde pas !</li>
     <li>Clique sur la carte pour lancer une recherche Google Images de la référence (en blind test, seulement une fois le titre affiché).</li>
-    <li>Certaines cartes (objets, lieux, animaux, espace) ont une photo libre de droits venue de Wikimedia Commons, avec son crédit.</li>
   </ul>
   <h3>Solo</h3>
   <p>Tu as 3 vies. Chaque erreur en coûte une, l’année exacte en rend une (3 au maximum). Construis la frise la plus longue possible.</p>
@@ -596,6 +595,7 @@ const RAW=[
 [2025,"ec","Zootopie 2","Film · Disney","Judy et Nick reprennent du service."],
 [2025,"mu","Golden","HUNTR/X · KPop Demon Hunters","Une chanson de film d’animation n°1 au Billboard."],
 [2025,"mu","Ordinary","Alex Warren","Un ancien créateur de contenu devenu chanteur cartonne."],
+[2017,"mu","Johnny Deep","De Kloomp","Petite dignuerie assez marrante"],
 [2025,"mu","The Life of a Showgirl","Taylor Swift · album","Annoncé dans le podcast de Travis Kelce."],
 [2025,"mu","Soleil bleu","Bleu Soleil & Luiza","Le tube surprise de l’été, propulsé par TikTok."],
 [2025,"me","Italian brainrot","Tralalero Tralala, Ballerina Cappuccina…","Des créatures absurdes générées par IA."],
@@ -910,7 +910,8 @@ const AUD={
  "Prayer in C (remix)":"Prayer in C|Robin Schulz","Cold Heart (remix)":"Cold Heart|Elton John","Dans la légende":"Naha|PNL",
  "Quevedo: Bzrp Music Sessions #52":"Quevedo Bzrp Music Sessions 52|Bizarrap","Shakira: Bzrp Music Sessions #53":"Shakira Bzrp Music Sessions 53|Bizarrap",
  "Le Running Man Challenge":"My Boo|Ghost Town DJ's","Le Jerusalema Challenge":"Jerusalema|Master KG","Le Toosie Slide":"Toosie Slide|Drake",
- "La danse de « Savage »":"Savage|Megan Thee Stallion","Ramenez la coupe à la maison":"Ramenez la coupe à la maison|Vegedream"
+ "La danse de « Savage »":"Savage|Megan Thee Stallion","Ramenez la coupe à la maison":"Ramenez la coupe à la maison|Vegedream","Johnny Deep":"Johnny Deep|De Kloomp"
+
 };
 const AKEY="frise-refs-audio";
 const audio=new Audio();audio.preload="auto";
@@ -1412,10 +1413,7 @@ function boot(d){
   else{G=null;resumable=okG(saved?.G)&&saved.G.phase!=="end"?fixG(saved.G):null}
   if(G&&G.phase!=="end")loadMedia(false);
   show();
-}
-window.claude?.hot?.snapshot?.(()=>({U,G}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-}
+
 </script>
 </body>
 </html>
